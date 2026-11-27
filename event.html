@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dream Events - Event Management</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f4ff;
+}
+
+/* Header */
+
+header {
+    background: #24113d;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #f5c96a;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover,
+nav a.active {
+    color: #f5c96a;
+}
+
+/* Pages */
+
+.page {
+    display: none;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Home */
+
+.hero {
+    height: 500px;
+    background:
+    linear-gradient(rgba(20,5,40,.7),rgba(20,5,40,.7)),
+    url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622")
+    center/cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.btn {
+    background: #f5c96a;
+    color: #24113d;
+    padding: 14px 30px;
+    margin-top: 25px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Content */
+
+.content {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.content h2 {
+    color: #24113d;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.content p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* Event Cards */
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    width: 270px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #ddd;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #6b35a0;
+    margin-bottom: 12px;
+}
+
+/* Contact */
+
+form {
+    max-width: 450px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    height: 120px;
+}
+
+/* Footer */
+
+footer {
+    background: #24113d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+/* Mobile */
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <h1>Dream Events</h1>
+
+    <nav>
+        <a onclick="showPage('home',this)" class="active">Home</a>
+
+        <a onclick="showPage('about',this)">About</a>
+
+        <a onclick="showPage('events',this)">Events</a>
+
+        <a onclick="showPage('services',this)">Services</a>
+
+        <a onclick="showPage('contact',this)">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <h2>Make Your Events Memorable!</h2>
+
+        <p>We Make Your Special Moments Beautiful</p>
+
+        <button class="btn" onclick="showPage('events')">
+            Explore Events
+        </button>
+
+    </div>
+
+    <div class="content">
+
+        <h2>Welcome To Dream Events</h2>
+
+        <p>
+            We organize weddings, birthday parties,
+            corporate events and special celebrations.
+            Your happiness is our success!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="content">
+
+        <h2>About Us</h2>
+
+        <p>
+            Dream Events is a professional event
+            management company.
+
+            We create unforgettable memories through
+            creative planning and perfect execution.
+        </p>
+
+        <br>
+
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to make every event special,
+            beautiful and memorable for our customers.
+        </p>
+
+        <br>
+
+        <h2>Our Vision</h2>
+
+        <p>
+            To become one of the best event management
+            companies by providing creative services.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS PAGE -->
+
+<section id="events" class="page">
+
+    <div class="content">
+
+        <h2>Our Events</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+                <h3>Wedding Events</h3>
+                <p>Beautiful wedding celebrations.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d">
+                <h3>Birthday Parties</h3>
+                <p>Make birthdays more memorable.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511578314322-379afb476865">
+                <h3>Corporate Events</h3>
+                <p>Professional business events.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94">
+                <h3>College Events</h3>
+                <p>Fun and exciting college celebrations.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES PAGE -->
+
+<section id="services" class="page">
+
+    <div class="content">
+
+        <h2>Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Decoration</h3>
+                <p>Beautiful event decorations.</p>
+            </div>
+
+            <div class="card">
+                <h3>Photography</h3>
+                <p>Capture your precious moments.</p>
+            </div>
+
+            <div class="card">
+                <h3>Catering</h3>
+                <p>Delicious food arrangements.</p>
+            </div>
+
+            <div class="card">
+                <h3>Event Planning</h3>
+                <p>Complete event planning services.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT PAGE -->
+
+<section id="contact" class="page">
+
+    <div class="content">
+
+        <h2>Contact Us</h2>
+
+        <p>Get in touch with us for your special events!</p>
+
+        <br>
+
+        <form onsubmit="return sendMessage()">
+
+            <input type="text" id="name"
+            placeholder="Enter Your Name" required>
+
+            <input type="email" id="email"
+            placeholder="Enter Your Email" required>
+
+            <input type="tel" id="phone"
+            placeholder="Enter Your Phone Number" required>
+
+            <textarea id="message"
+            placeholder="Enter Your Message" required></textarea>
+
+            <button class="btn" type="submit">
+                Submit
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+    <p>© 2026 Dream Events | All Rights Reserved</p>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+function showPage(pageId, element) {
+
+    // Hide all pages
+
+    let pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    // Show selected page
+
+    document.getElementById(pageId).classList.add('active');
+
+    // Update navigation
+
+    let links = document.querySelectorAll('nav a');
+
+    links.forEach(function(link) {
+        link.classList.remove('active');
+    });
+
+    if(element) {
+        element.classList.add('active');
+    }
+
+    // Scroll to top
+
+    window.scrollTo(0, 0);
+
+}
+
+// Contact Form
+
+function sendMessage() {
+
+    let name = document.getElementById('name').value;
+
+    alert("Thank You " + name +
+    "! Your Message Submitted Successfully.");
+
+    return false;
+
+}
+
+</script>
+
+</body>
+</html>
